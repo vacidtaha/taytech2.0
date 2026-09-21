@@ -4,20 +4,24 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { FlagTR, FlagGB } from "../components/Flags";
-import emailjs from "@emailjs/browser";
+// ============================================================
+// HubSpot Form Bağlantısı
+// İletişim formu HubSpot Forms API'ye gönderilir; kayıt HubSpot CRM'e düşer
+// ve form ayarlarındaki bildirim adresine (sales@taytech.com) mail gider.
+// Sitenin tasarımı değişmez; yalnızca gönderim hedefi HubSpot'tur.
+// ============================================================
+const HUBSPOT_PORTAL_ID = "149104386";
+const HUBSPOT_FORM_ID = "e98a92bc-e610-4450-8504-2e9524f3a8d0";
+const HUBSPOT_SUBMIT_URL = `https://api-eu1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
 
-// ============================================================
-// EmailJS Yapılandırması
-// 1. https://www.emailjs.com adresine gidip ücretsiz hesap açın
-// 2. Email Services > Add New Service > Gmail veya SMTP ile info@taytech.com.tr bağlayın
-// 3. Email Templates > Create New Template ile şablon oluşturun
-//    Şablonda şu değişkenleri kullanın:
-//    {{from_name}}, {{from_email}}, {{phone}}, {{company}}, {{subject}}, {{message}}
-// 4. Aşağıdaki 3 değeri kendi hesabınızdan alın:
-// ============================================================
-const EMAILJS_SERVICE_ID = "service_taytech";     // Email Services sayfasından
-const EMAILJS_TEMPLATE_ID = "template_contact";   // Email Templates sayfasından
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";      // Account > API Keys > Public Key
+/** HubSpot izleme çerezini (hubspotutk) okur — varsa gönderim ziyaretçiyle eşleşir. */
+function readHubspotUtk(): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  return document.cookie
+    .split("; ")
+    .find((c) => c.startsWith("hubspotutk="))
+    ?.split("=")[1];
+}
 
 // Görünen telefon metnini tel: bağlantısına çevirir (ör. "(0262) 502 51 49" -> "tel:+902625025149")
 const telHref = (num: string) => {
@@ -189,20 +193,36 @@ export default function IletisimPage() {
 
     try {
       const subjectLabel = subjectOptions.find(o => o.value === formData.subject)?.label || formData.subject;
+      const trimmedName = formData.name.trim();
+      const [firstName, ...rest] = trimmedName.split(/\s+/);
+      const lastName = rest.join(" ");
+      const messageBody = subjectLabel
+        ? `Konu: ${subjectLabel}\n\n${formData.message}`
+        : formData.message;
 
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          subject: subjectLabel,
-          message: formData.message,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
+      const fields: { name: string; value: string }[] = [
+        { name: "firstname", value: firstName },
+        { name: "email", value: formData.email },
+        { name: "message", value: messageBody },
+      ];
+      if (lastName) fields.push({ name: "lastname", value: lastName });
+      if (formData.phone) fields.push({ name: "phone", value: formData.phone });
+      if (formData.company) fields.push({ name: "company", value: formData.company });
+
+      const hutk = readHubspotUtk();
+      const response = await fetch(HUBSPOT_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fields,
+          context: {
+            pageUri: window.location.href,
+            pageName: document.title,
+            ...(hutk ? { hutk } : {}),
+          },
+        }),
+      });
+      if (!response.ok) throw new Error(`HubSpot ${response.status}`);
 
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", company: "", subject: "", message: "" });
