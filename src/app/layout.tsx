@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SiteContactDock from "./components/SiteContactDock";
 import CookieConsent from "./components/CookieConsent";
+import HubSpotTracking from "./components/HubSpotTracking";
 import { LanguageProvider } from "./context/LanguageContext";
 import { getMenu } from "@/lib/catalog";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
@@ -99,6 +100,7 @@ export default async function RootLayout({
           <Footer />
           <SiteContactDock />
           <CookieConsent />
+          <HubSpotTracking />
         </LanguageProvider>
       </body>
     </html>

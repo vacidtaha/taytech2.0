@@ -30,10 +30,19 @@ const CONSENT_MAX_AGE = 60 * 60 * 24 * 180; // 180 gün
 /** Çerez ayarları panelini yeniden açmak için tetiklenen olay. */
 export const OPEN_COOKIE_SETTINGS_EVENT = "taytech:cookie-settings";
 
+/**
+ * Onay durumu her değiştiğinde (kayıt veya sayfa açılışı senkronu) tetiklenir.
+ * HubSpot gibi onaya bağlı script'ler bunu dinleyip kendini yükler/durdurur.
+ * event.detail = güncel ConsentState.
+ */
+export const CONSENT_CHANGED_EVENT = "taytech:consent-changed";
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    /** HubSpot izleme kuyruğu (hs-scripts.js yüklendiğinde işlenir). */
+    _hsq?: unknown[];
   }
 }
 
@@ -84,6 +93,9 @@ export function applyConsent(state: ConsentState) {
     ad_user_data: state.marketing ? "granted" : "denied",
     ad_personalization: state.marketing ? "granted" : "denied",
   });
+
+  // Onaya bağlı diğer script'leri (HubSpot vb.) bilgilendir.
+  window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: state }));
 }
 
 /** Ayarlar panelini (footer'daki linkten) yeniden açar. */
