@@ -1,6 +1,6 @@
 /** Sitenin canlı adresi. Ortam değişkeniyle ezilebilir (ör. staging). */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://taytech.com.tr";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://taytech.com";
 
 export const SITE_NAME = "Taytech";
 
