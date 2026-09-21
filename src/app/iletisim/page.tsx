@@ -200,14 +200,15 @@ export default function IletisimPage() {
         ? `Konu: ${subjectLabel}\n\n${formData.message}`
         : formData.message;
 
-      const fields: { name: string; value: string }[] = [
+      const fields: { name: string; value: string; objectTypeId?: string }[] = [
         { name: "firstname", value: firstName },
         { name: "email", value: formData.email },
         { name: "message", value: messageBody },
       ];
       if (lastName) fields.push({ name: "lastname", value: lastName });
       if (formData.phone) fields.push({ name: "phone", value: formData.phone });
-      if (formData.company) fields.push({ name: "company", value: formData.company });
+      // Formdaki "Company name" alanı Şirket (Company) nesnesine bağlı: 0-2/name
+      if (formData.company) fields.push({ objectTypeId: "0-2", name: "name", value: formData.company });
 
       const hutk = readHubspotUtk();
       const response = await fetch(HUBSPOT_SUBMIT_URL, {
