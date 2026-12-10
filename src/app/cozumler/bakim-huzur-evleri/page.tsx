@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const meta = await localizedMetadata({
     path: "/cozumler/bakim-huzur-evleri",
     title: {
-      tr: "Bakım ve Huzur Evleri İçin Isıtma ve Kontrol Çözümleri",
+      tr: "Bakımevleri ve Huzurevleri İçin Isıtma ve Kontrol Çözümleri",
       en: "Heating & Control Solutions for Care and Nursing Homes",
     },
     description: {

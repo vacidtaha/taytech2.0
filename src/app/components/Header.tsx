@@ -216,7 +216,7 @@ export default function Header({ menu }: { menu: MenuItem[] }) {
         <nav className="flex items-center py-3">
           <button
             type="button"
-            aria-label="Menüyü aç"
+            aria-label={locale === "EN" ? "Open menu" : "Menüyü aç"}
             onClick={openMenu}
             className="group mr-4 flex h-10 w-10 flex-col items-start justify-center gap-[5px] md:mr-8"
           >
@@ -350,7 +350,7 @@ export default function Header({ menu }: { menu: MenuItem[] }) {
                 )}
                 <button
                   type="button"
-                  aria-label="Menüyü kapat"
+                  aria-label={locale === "EN" ? "Close menu" : "Menüyü kapat"}
                   onClick={closeMenu}
                   className="flex h-10 w-10 items-center justify-center text-white transition-opacity hover:opacity-70"
                 >
@@ -493,7 +493,7 @@ export default function Header({ menu }: { menu: MenuItem[] }) {
                       {level === 0 && (
                         <button
                           type="button"
-                          aria-label="Menüyü kapat"
+                          aria-label={locale === "EN" ? "Close menu" : "Menüyü kapat"}
                           onClick={closeMenu}
                           className="flex h-10 w-10 items-center justify-center text-white transition-opacity hover:opacity-70"
                         >

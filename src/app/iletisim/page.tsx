@@ -197,7 +197,7 @@ export default function IletisimPage() {
       const [firstName, ...rest] = trimmedName.split(/\s+/);
       const lastName = rest.join(" ");
       const messageBody = subjectLabel
-        ? `Konu: ${subjectLabel}\n\n${formData.message}`
+        ? `${isEnPage ? "Subject" : "Konu"}: ${subjectLabel}\n\n${formData.message}`
         : formData.message;
 
       const fields: { name: string; value: string; objectTypeId?: string }[] = [

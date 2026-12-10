@@ -106,7 +106,7 @@ export const faqTranslations: Record<Locale, Record<string, string>> = {
       "IRONTRAP®, geleneksel filtreleme yöntemlerine göre %65 daha iyi partikül yakalama performansı gösterir. Tüm ısıtma-soğutma sistemleriyle uyumludur ve koruyucu-temizleyici sıvılarla birlikte kullanıldığında sisteme tam koruma sağlar.",
     "sss.f3.q": "IRONTRAP® ile IRONINOX® arasındaki fark nedir?",
     "sss.f3.a":
-      "İki ürün de aynı manyetik ayrıştırma prensibiyle çalışır. IRONINOX®, paslanmaz çelik gövdesiyle özellikle endüstriyel tesisler ve büyük kapasiteli sistemler için tasarlanmıştır; IRONTRAP® ise konut ve ticari uygulamalar dahil geniş bir yelpazeyi kapsar.",
+      "İki ürün de aynı manyetik ayrıştırma prensibiyle çalışır. IRONINOX®, paslanmaz çelik gövdesiyle özellikle endüstriyel tesisler ve büyük kapasiteli sistemler için tasarlanmıştır; IRONTRAP® ise konut ve ticari uygulamalar dâhil geniş bir yelpazeyi kapsar.",
     "sss.f4.q": "Manyetik filtre hangi sistemlere takılabilir?",
     "sss.f4.a":
       "Tüm ısıtma ve soğutma sistemleriyle uyumludur: kazan devreleri, ısı pompası sistemleri, fan-coil ve chiller hatları, bölgesel ısıtma alt istasyonları ve daire içi ısı istasyonu devreleri. Genellikle kazana veya korunmak istenen ekipmana dönüş hattına monte edilir.",
@@ -149,7 +149,7 @@ export const faqTranslations: Record<Locale, Record<string, string>> = {
       "Tekil bir pano bağlantısı aynı gün içinde tamamlanabilir; bina genelinde sayaç okuma ve BLES entegrasyonu içeren projelerde süre kapsamla birlikte değişir. Projenize özel zaman planı için ekibimizle iletişime geçebilirsiniz.",
     "sss.k5.q": "Devreye alma sonrası eğitim veriyor musunuz?",
     "sss.k5.a":
-      "Evet. Devreye alma sırasında bina teknik personeline sistem kullanımı, parametre ayarları ve temel bakım konularında uygulamalı eğitim veriyoruz. İhtiyaç halinde ek eğitim oturumları da planlanabilir.",
+      "Evet. Devreye alma sırasında bina teknik personeline sistem kullanımı, parametre ayarları ve temel bakım konularında uygulamalı eğitim veriyoruz. İhtiyaç hâlinde ek eğitim oturumları da planlanabilir.",
 
     /* ---------------- Teknik Destek & Garanti ---------------- */
     "sss.d1.q": "Satış sonrası teknik destek sunuyor musunuz?",

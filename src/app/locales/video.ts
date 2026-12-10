@@ -5,7 +5,7 @@ export const videoTranslations: Record<Locale, Record<string, string>> = {
     "video.eyebrow": "Taytech Video",
     "video.title": "Çok yakında.",
     "video.desc":
-      "Video arşivimiz hazırlanıyor. Ürünlerimizi, teknolojimizi ve hikayemizi anlatan videolar yakında burada olacak.",
+      "Video arşivimiz hazırlanıyor. Ürünlerimizi, teknolojimizi ve hikâyemizi anlatan videolar yakında burada olacak.",
     "akademi.eyebrow": "Taytech Akademi",
     "akademi.title": "Çok yakında.",
     "akademi.desc":

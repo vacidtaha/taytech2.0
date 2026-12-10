@@ -32,7 +32,7 @@ export const corporateTranslations: Record<Locale, Record<string, string>> = {
       "Fikirlerin prototipe, prototiplerin standartları belirleyen teknolojilere dönüştüğü özel bir tasarım alanı.",
     "corp.standartlar.title": "Standartların ötesinde.",
     "corp.standartlar.desc":
-      "Kalite, Taytech için bir sonuç değil; bir başlangıç noktasıdır. Tüm üretim ve yönetim süreçlerimizi, küresel endüstriyel standartların en güncel hallerine göre yapılandırdık.",
+      "Kalite, Taytech için bir sonuç değil; bir başlangıç noktasıdır. Tüm üretim ve yönetim süreçlerimizi, küresel endüstriyel standartların en güncel hâllerine göre yapılandırdık.",
     "corp.standartlar.iso1": "Kalite Yönetimi",
     "corp.standartlar.iso2": "Çevresel Sorumluluk",
     "corp.standartlar.iso3": "İş Sağlığı ve Güvenliği",
@@ -89,7 +89,7 @@ export const corporateTranslations: Record<Locale, Record<string, string>> = {
       "Tüm süreçleri tanımlayarak ölçülebilir bir yapı kuruyoruz. Her iyileştirme, daha az kaynak tüketimi demektir.",
     "corp.surdurulebilirlik.kaynak": "Kaynakların Etkin Kullanımı",
     "corp.surdurulebilirlik.kaynakDesc":
-      "Tasarladığımız her çözümde enerji tasarrufunu standart hale getiriyoruz.",
+      "Tasarladığımız her çözümde enerji tasarrufunu standart hâle getiriyoruz.",
     "corp.surdurulebilirlik.gelecek": "Geleceği Korumak",
     "corp.surdurulebilirlik.gelecekDesc":
       "Sürdürülebilirlik bizim için bir varış noktası değil, sürekli bir gelişim yolculuğudur.",

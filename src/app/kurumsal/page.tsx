@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function KurumsalPage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [activeSection, setActiveSection] = useState("muhendislik");
   const [isMobile, setIsMobile] = useState(false);
 
@@ -74,8 +74,8 @@ export default function KurumsalPage() {
           </div>
           <div className="flex flex-col" style={{ gap: '16px', marginBottom: '48px' }}>
             {[
-              { val: "5.600 m²", label: "corp.rakamlar.alan", desc: "corp.rakamlar.alanDesc", bg: "linear-gradient(150deg, rgba(255,228,230,0.6) 0%, rgba(253,164,175,0.32) 100%)" },
-              { val: "4.750 m²", label: "corp.rakamlar.uretim", desc: "corp.rakamlar.uretimDesc", bg: "linear-gradient(150deg, rgba(254,226,226,0.6) 0%, rgba(248,113,113,0.32) 100%)" },
+              { val: locale === "EN" ? "5,600 m²" : "5.600 m²", label: "corp.rakamlar.alan", desc: "corp.rakamlar.alanDesc", bg: "linear-gradient(150deg, rgba(255,228,230,0.6) 0%, rgba(253,164,175,0.32) 100%)" },
+              { val: locale === "EN" ? "4,750 m²" : "4.750 m²", label: "corp.rakamlar.uretim", desc: "corp.rakamlar.uretimDesc", bg: "linear-gradient(150deg, rgba(254,226,226,0.6) 0%, rgba(248,113,113,0.32) 100%)" },
               { val: "860 m²", label: "corp.rakamlar.arge", desc: "corp.rakamlar.argeDesc", bg: "linear-gradient(150deg, rgba(255,231,224,0.6) 0%, rgba(251,154,139,0.32) 100%)" },
             ].map((card, i) => (
               <div key={i} className="rounded-2xl relative overflow-hidden" style={{ padding: '32px 28px', background: card.bg, backdropFilter: 'blur(24px) saturate(180%)', WebkitBackdropFilter: 'blur(24px) saturate(180%)', border: '1px solid rgba(255,255,255,0.65)', boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.9), 0 16px 32px -14px rgba(220,38,38,0.35)' }}>
@@ -178,18 +178,18 @@ export default function KurumsalPage() {
                 <svg className="w-6 h-6 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 <div><h3 className="text-sm font-semibold text-[#1d1d1f]" style={{ marginBottom: '4px' }}>{t("corp.surdurulebilirlik.ekonomi")}</h3><p style={{ fontSize: '11px' }} className="text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.ekonomiDesc")}</p></div>
               </div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre1.jpeg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre1.jpeg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
               <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '16px 18px' }}>
                 <svg className="w-6 h-6 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                 <div><h3 className="text-sm font-semibold text-[#1d1d1f]" style={{ marginBottom: '4px' }}>{t("corp.surdurulebilirlik.yalin")}</h3><p style={{ fontSize: '11px' }} className="text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.yalinDesc")}</p></div>
               </div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre2.jpg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre3.avif" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre2.jpg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre3.avif" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
               <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '16px 18px' }}>
                 <svg className="w-6 h-6 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                 <div><h3 className="text-sm font-semibold text-[#1d1d1f]" style={{ marginBottom: '4px' }}>{t("corp.surdurulebilirlik.kaynak")}</h3><p style={{ fontSize: '11px' }} className="text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.kaynakDesc")}</p></div>
               </div>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre4.jpg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre4.jpg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
               <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '16px 18px' }}>
                 <svg className="w-6 h-6 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M12 22v-7"/><path d="M9 22h6"/><path d="M12 15a5 5 0 0 0 5-5c0-2-1-3-2-4l1-3-3 1-1-2-1 2-3-1 1 3c-1 1-2 2-2 4a5 5 0 0 0 5 5z"/></svg>
                 <div><h3 className="text-sm font-semibold text-[#1d1d1f]" style={{ marginBottom: '4px' }}>{t("corp.surdurulebilirlik.gelecek")}</h3><p style={{ fontSize: '11px' }} className="text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.gelecekDesc")}</p></div>
@@ -323,8 +323,8 @@ export default function KurumsalPage() {
           </div>
           <div className="flex flex-col items-center px-8" style={{ paddingTop: '100vh', paddingBottom: '300px' }}>
             {[
-              { val: "5.600 m²", label: "corp.rakamlar.alan", desc: "corp.rakamlar.alanDesc", bg: "linear-gradient(150deg, rgba(255,228,230,0.55) 0%, rgba(253,164,175,0.30) 100%)", z: 10 },
-              { val: "4.750 m²", label: "corp.rakamlar.uretim", desc: "corp.rakamlar.uretimDesc", bg: "linear-gradient(150deg, rgba(254,226,226,0.55) 0%, rgba(248,113,113,0.30) 100%)", z: 20 },
+              { val: locale === "EN" ? "5,600 m²" : "5.600 m²", label: "corp.rakamlar.alan", desc: "corp.rakamlar.alanDesc", bg: "linear-gradient(150deg, rgba(255,228,230,0.55) 0%, rgba(253,164,175,0.30) 100%)", z: 10 },
+              { val: locale === "EN" ? "4,750 m²" : "4.750 m²", label: "corp.rakamlar.uretim", desc: "corp.rakamlar.uretimDesc", bg: "linear-gradient(150deg, rgba(254,226,226,0.55) 0%, rgba(248,113,113,0.30) 100%)", z: 20 },
               { val: "860 m²", label: "corp.rakamlar.arge", desc: "corp.rakamlar.argeDesc", bg: "linear-gradient(150deg, rgba(255,231,224,0.55) 0%, rgba(251,154,139,0.30) 100%)", z: 30 },
             ].map((card, i) => (
               <div key={i} style={{ zIndex: card.z, position: 'sticky', top: 'calc(50vh - 266px)', height: '633px' }}>
@@ -431,18 +431,18 @@ export default function KurumsalPage() {
               <svg className="w-8 h-8 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               <div><h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">{t("corp.surdurulebilirlik.ekonomi")}</h3><p className="text-sm text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.ekonomiDesc")}</p></div>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre1.jpeg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre1.jpeg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
             <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '24px 28px' }}>
               <svg className="w-8 h-8 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
               <div><h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">{t("corp.surdurulebilirlik.yalin")}</h3><p className="text-sm text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.yalinDesc")}</p></div>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre2.jpg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre3.avif" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre2.jpg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre3.avif" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
             <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '24px 28px' }}>
               <svg className="w-8 h-8 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
               <div><h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">{t("corp.surdurulebilirlik.kaynak")}</h3><p className="text-sm text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.kaynakDesc")}</p></div>
             </div>
-            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre4.jpg" alt="Çevre" width={400} height={300} className="w-full h-full object-cover" /></div>
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden"><Image src="/cevre4.jpg" alt={locale === "EN" ? "Environment" : "Çevre"} width={400} height={300} className="w-full h-full object-cover" /></div>
             <div className="aspect-[4/3] bg-[#f5f5f7] rounded-2xl flex flex-col" style={{ padding: '24px 28px' }}>
               <svg className="w-8 h-8 mb-auto" viewBox="0 0 24 24" fill="none" stroke="rgb(98,214,105)" strokeWidth="1.5"><path d="M12 22v-7"/><path d="M9 22h6"/><path d="M12 15a5 5 0 0 0 5-5c0-2-1-3-2-4l1-3-3 1-1-2-1 2-3-1 1 3c-1 1-2 2-2 4a5 5 0 0 0 5 5z"/></svg>
               <div><h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">{t("corp.surdurulebilirlik.gelecek")}</h3><p className="text-sm text-[#424245] leading-relaxed">{t("corp.surdurulebilirlik.gelecekDesc")}</p></div>
